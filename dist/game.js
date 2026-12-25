@@ -2,7 +2,7 @@ const c=document.getElementById('world'),ctx=c.getContext('2d');
 let W,H,cam={x:0,y:0};
 function resize(){W=c.width=innerWidth;H=c.height=innerHeight}addEventListener('resize',resize);resize();
 const world={w:2800,h:2100};
-const player={x:900,y:650,vx:0,vy:0,hp:100,maxHp:100,mana:60,maxMana:60,xp:0,lvl:1,gold:85,dir:'down',atk:18,def:4,ammo:0};
+const player={x:900,y:650,vx:0,vy:0,hp:100,maxHp:100,mana:60,maxMana:60,xp:0,lvl:1,gold:85,dir:'down',atk:18,def:4,ammo:0,classId:'warrior',className:'Warrior',primaryStat:'strength',stats:{strength:4,dexterity:4,intelligence:4,luck:4},statPoints:0,skin:'#c69d79',characterName:'Arin'};
 let inventory=[{id:'rusty',name:'Iron Sword',icon:'🗡️',type:'weapon',slot:'weapon',atk:12,qty:1},{id:'shirt',name:'Traveler Shirt',icon:'👕',type:'armor',slot:'chest',def:3,qty:1},{id:'apple',name:'Red Apple',icon:'🍎',type:'food',heal:25,qty:5},{id:'ring',name:'Copper Ring',icon:'💍',type:'armor',slot:'ring',def:1,atk:2,qty:1},{id:'potion',name:'Health Potion',icon:'🧪',type:'food',heal:45,qty:3}];
 let equipment={weapon:inventory[0],chest:inventory[1],ring:inventory[3],head:null,shield:null,legs:null};
 const names=['Wolf','Skeleton','Rat','Slime','Dark Wolf','Goblin'];
