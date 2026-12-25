@@ -1,13 +1,13 @@
 const c=document.getElementById('world'),ctx=c.getContext('2d');
 let W,H,cam={x:0,y:0};
 function resize(){W=c.width=innerWidth;H=c.height=innerHeight}addEventListener('resize',resize);resize();
-const world={w:1800,h:1300};
+const world={w:2800,h:2100};
 const player={x:900,y:650,vx:0,vy:0,hp:100,maxHp:100,mana:60,maxMana:60,xp:0,lvl:1,gold:85,dir:'down',atk:18,def:4,ammo:0};
 let inventory=[{id:'rusty',name:'Iron Sword',icon:'🗡️',type:'weapon',slot:'weapon',atk:12,qty:1},{id:'shirt',name:'Traveler Shirt',icon:'👕',type:'armor',slot:'chest',def:3,qty:1},{id:'apple',name:'Red Apple',icon:'🍎',type:'food',heal:25,qty:5},{id:'ring',name:'Copper Ring',icon:'💍',type:'armor',slot:'ring',def:1,atk:2,qty:1},{id:'potion',name:'Health Potion',icon:'🧪',type:'food',heal:45,qty:3}];
 let equipment={weapon:inventory[0],chest:inventory[1],ring:inventory[3],head:null,shield:null,legs:null};
 const names=['Wolf','Skeleton','Rat','Slime','Dark Wolf','Goblin'];
-let enemies=[];const monsters=[{n:'Wolf',icon:'🐺',hp:48,atk:7,xp:22,loot:'Wolf Pelt',color:'#827b6f'},{n:'Skeleton',icon:'☠️',hp:65,atk:9,xp:35,loot:'Bone',color:'#cfc7a5'},{n:'Rat',icon:'🐀',hp:24,atk:5,xp:14,loot:'Rat Tail',color:'#6f5947'},{n:'Slime',icon:'🟢',hp:35,atk:6,xp:18,loot:'Slime Gel',color:'#69a95b'},{n:'Goblin',icon:'👺',hp:58,atk:8,xp:28,loot:'Goblin Tooth',color:'#70905a'}];
-for(let i=0;i<24;i++){let m=monsters[Math.floor(Math.random()*monsters.length)],x=180+Math.random()*1440,y=180+Math.random()*900;if(Math.hypot(x-player.x,y-player.y)<180){x+=300}enemies.push({x,y,hp:m.hp,maxHp:m.hp,atk:m.atk,xp:m.xp,loot:m.loot,name:m.n,icon:m.icon,color:m.color,homeX:x,homeY:y,hit:0,dead:false,respawn:0})}
+let enemies=[];const monsters=[{n:'Wolf',icon:'🐺',hp:48,atk:7,xp:22,loot:'Wolf Pelt',color:'#827b6f'},{n:'Skeleton',icon:'☠️',hp:65,atk:9,xp:35,loot:'Bone',color:'#cfc7a5'},{n:'Rat',icon:'🐀',hp:24,atk:5,xp:14,loot:'Rat Tail',color:'#6f5947'},{n:'Slime',icon:'🟢',hp:35,atk:6,xp:18,loot:'Slime Gel',color:'#69a95b'},{n:'Goblin',icon:'👺',hp:58,atk:8,xp:28,loot:'Goblin Tooth',color:'#70905a'},{n:'Ogre',icon:'👹',hp:145,atk:16,xp:75,loot:'Ogre Hide',color:'#80685a'},{n:'Orc Brute',icon:'🐲',hp:180,atk:20,xp:95,loot:'Orc Fang',color:'#5c7447'},{n:'Stone Golem',icon:'🗿',hp:240,atk:24,xp:130,loot:'Runestone',color:'#77705d'},{n:'Dread Knight',icon:'💀',hp:310,atk:29,xp:180,loot:'Cursed Seal',color:'#514860'}];
+for(let i=0;i<42;i++){let dangerous=i>27;let m=dangerous?monsters[5+Math.floor(Math.random()*4)]:monsters[Math.floor(Math.random()*5)],x=180+Math.random()*2440,y=180+Math.random()*1740;if(dangerous){x=1450+Math.random()*1250;y=1050+Math.random()*950}if(Math.hypot(x-player.x,y-player.y)<220){x+=380;y+=260}enemies.push({x,y,hp:m.hp,maxHp:m.hp,atk:m.atk,xp:m.xp,loot:m.loot,name:m.n,icon:m.icon,color:m.color,homeX:x,homeY:y,hit:0,dead:false,respawn:0})}
 let keys={},logLines=['Welcome to Eldoria, adventurer.','Visit Clara for supplies.','Tip: defeat wolves to complete the quest.'];
 function log(s){logLines.unshift(s);if(logLines.length>5)logLines.pop();document.getElementById('log').innerHTML=logLines.slice(0,4).map(x=>'<p>'+x+'</p>').join('')}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1500)}
@@ -25,6 +25,9 @@ for(let i=0;i<75;i++){let x=(i*137)%1800,y=(i*83+95)%1300;if(Math.hypot(x-900,y-
 enemies.forEach(e=>{if(e.dead)return;ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(e.x,e.y+18,22,8,0,0,7);ctx.fill();ctx.font='32px serif';ctx.textAlign='center';ctx.fillText(e.icon,e.x,e.y+12);if(e.hp<e.maxHp){ctx.fillStyle='#321';ctx.fillRect(e.x-22,e.y-30,44,5);ctx.fillStyle='#b94a3d';ctx.fillRect(e.x-22,e.y-30,44*e.hp/e.maxHp,5)}});
 // player
 ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(player.x,player.y+20,20,7,0,0,7);ctx.fill();ctx.fillStyle='#4d70a2';ctx.fillRect(player.x-10,player.y-5,20,28);ctx.fillStyle='#c69d79';ctx.beginPath();ctx.arc(player.x,player.y-10,11,0,7);ctx.fill();ctx.fillStyle='#70472f';ctx.fillRect(player.x-12,player.y-23,24,7);ctx.fillStyle='#d6c0a1';ctx.fillRect(player.x-15,player.y+10,9,23);ctx.fillRect(player.x+6,player.y+10,9,23);
+// shadowed high-level wilderness
+ctx.fillStyle='#2f4830cc';ctx.fillRect(1450,1050,1350,1050);ctx.fillStyle='#d6ad4d55';ctx.fillRect(1450,1050,1350,4);ctx.strokeStyle='#2b382b';ctx.lineWidth=8;ctx.strokeRect(1450,1050,1350,1050);
+ctx.font='bold 18px Georgia';ctx.fillStyle='#f1dd9b';ctx.fillText('THE FORSAKEN WILD',1650,1120);
 ctx.restore();}
 function drawTree(x,y){ctx.fillStyle='#493721';ctx.fillRect(x-5,y+5,10,22);ctx.fillStyle='#35572f';ctx.beginPath();ctx.arc(x,y,25,0,7);ctx.fill();ctx.fillStyle='#496a3c';ctx.beginPath();ctx.arc(x-10,y-8,17,0,7);ctx.arc(x+12,y-7,16,0,7);ctx.fill()}
 let last=0,keysHeld={};
